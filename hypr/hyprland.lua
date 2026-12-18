@@ -42,7 +42,6 @@ hl.monitor({
 local terminal = "kitty"
 local fileManager = "nemo"
 local menu = "rofi -show drun"
-local editor = "joplin & disown"
 
 --################
 --## AUTOSTART ###
@@ -401,7 +400,7 @@ hl.config({
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("~/.config/hypr/scripts/monitors.sh")
-    hl.exec_cmd("waybar")
+    hl.exec_cmd("quickshell")
     hl.exec_cmd("hyprpaper")
 end)
 
