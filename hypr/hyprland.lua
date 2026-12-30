@@ -88,119 +88,10 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 -- https://wiki.hyprland.org/Configuring/Variables/#general
 
-hl.curve("easeOutQuint", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
-hl.curve("easeInOutCubic", { type = "bezier", points = { { 0.65, 0.05 }, { 0.36, 1 } } })
-hl.curve("linear", { type = "bezier", points = { { 0, 0 }, { 1, 1 } } })
-hl.curve("almostLinear", { type = "bezier", points = { { 0.5, 0.5 }, { 0.75, 1.0 } } })
-hl.curve("quick", { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
-hl.animation({
-    leaf = "global",
-    enabled = true,
-    speed = 10,
-    bezier = "default",
-})
-hl.animation({
-    leaf = "border",
-    enabled = true,
-    speed = 5.39,
-    bezier = "easeOutQuint",
-})
-hl.animation({
-    leaf = "windows",
-    enabled = true,
-    speed = 4.79,
-    bezier = "easeOutQuint",
-})
-hl.animation({
-    leaf = "windowsIn",
-    enabled = true,
-    speed = 4.1,
-    bezier = "easeOutQuint",
-    style = "popin 87%",
-})
-hl.animation({
-    leaf = "windowsOut",
-    enabled = true,
-    speed = 1.49,
-    bezier = "linear",
-    style = "popin 87%",
-})
-hl.animation({
-    leaf = "fadeIn",
-    enabled = true,
-    speed = 1.73,
-    bezier = "almostLinear",
-})
-hl.animation({
-    leaf = "fadeOut",
-    enabled = true,
-    speed = 1.46,
-    bezier = "almostLinear",
-})
-hl.animation({
-    leaf = "fade",
-    enabled = true,
-    speed = 3.03,
-    bezier = "quick",
-})
-hl.animation({
-    leaf = "layers",
-    enabled = true,
-    speed = 3.81,
-    bezier = "easeOutQuint",
-})
-hl.animation({
-    leaf = "layersIn",
-    enabled = true,
-    speed = 4,
-    bezier = "easeOutQuint",
-    style = "fade",
-})
-hl.animation({
-    leaf = "layersOut",
-    enabled = true,
-    speed = 1.5,
-    bezier = "linear",
-    style = "fade",
-})
-hl.animation({
-    leaf = "fadeLayersIn",
-    enabled = true,
-    speed = 1.79,
-    bezier = "almostLinear",
-})
-hl.animation({
-    leaf = "fadeLayersOut",
-    enabled = true,
-    speed = 1.39,
-    bezier = "almostLinear",
-})
-hl.animation({
-    leaf = "workspaces",
-    enabled = true,
-    speed = 1.94,
-    bezier = "almostLinear",
-    style = "fade",
-})
-hl.animation({
-    leaf = "workspacesIn",
-    enabled = true,
-    speed = 1.21,
-    bezier = "almostLinear",
-    style = "fade",
-})
-hl.animation({
-    leaf = "workspacesOut",
-    enabled = true,
-    speed = 1.94,
-    bezier = "almostLinear",
-    style = "fade",
-})
-
 hl.gesture({
-    fingers = 3,
-    direction = "horizontal",
-    action = "workspace",
+   fingers = 3,
+   direction = "horizontal",
+   action = "scroll_move",
 })
 
 hl.device({
@@ -217,15 +108,19 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
-hl.bind("ALT + J", hl.dsp.exec_cmd("sh $HOME/.config/hypr/run_joplin.sh"))
 
-hl.bind("SUPER+SHIFT + l", hl.dsp.exec_cmd("hyprlock"))
-hl.bind("SUPER+SHIFT + s", hl.dsp.exec_cmd("hyprshot -m region"))
+hl.bind(mainMod .. " + ALT + l", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + SHIFT + s", hl.dsp.exec_cmd("hyprshot -m region"))
 
-hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "right" }))
+hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "left" }))
+hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + k", hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + j", hl.dsp.focus({ direction = "down" }))
+
+hl.bind(mainMod .. " + SHIFT + h", hl.dsp.window.move({ direction = "left" }))
+hl.bind(mainMod .. " + SHIFT + l", hl.dsp.window.move({ direction = "right" }))
+hl.bind(mainMod .. " + SHIFT + k", hl.dsp.window.move({ direction = "up" }))
+hl.bind(mainMod .. " + SHIFT + j", hl.dsp.window.move({ direction = "down" }))
 
 hl.bind(mainMod .. " + 1", hl.dsp.focus({ workspace = 1 }))
 hl.bind(mainMod .. " + 2", hl.dsp.focus({ workspace = 2 }))
@@ -291,6 +186,8 @@ hl.window_rule({
     float = true,
 })
 
+local scrollingWidth = 0.45
+
 hl.config({
     general = {
         gaps_in = 2,
@@ -305,7 +202,7 @@ hl.config({
         resize_on_border = false,
         -- Please see https://wiki.hyprland.org/Configuring/Tearing/ before you turn this on
         allow_tearing = false,
-        layout = "dwindle",
+        layout = "scrolling",
     },
     -- https://wiki.hyprland.org/Configuring/Variables/#decoration
     decoration = {
@@ -342,13 +239,14 @@ hl.config({
     -- windowrule = rounding 0, floating:0, onworkspace:w[tv1]
     -- windowrule = bordersize 0, floating:0, onworkspace:f[1]
     -- windowrule = rounding 0, floating:0, onworkspace:f[1]
-    -- See https://wiki.hyprland.org/Configuring/Dwindle-Layout/ for more
-    dwindle = {
-        preserve_split = true, -- You probably want this
-    },
-    -- See https://wiki.hyprland.org/Configuring/Master-Layout/ for more
-    master = {
-        new_status = "master",
+    scrolling = {
+       fullscreen_on_one_column = true,
+       column_width = scrollingWidth,
+       direction = "right",
+       follow_focus = 1,
+       wrap_focus = true,
+       explicit_column_widths = "0.5,0.5",
+
     },
     -- https://wiki.hyprland.org/Configuring/Variables/#misc
     misc = {
@@ -397,6 +295,47 @@ hl.config({
     -- Fix some dragging issues with XWayland
     -- Hyprland-run windowrule
 })
+
+-- Resize only when a scrolling workspace enters or leaves the two-window layout.
+local paired = {}
+local function updateColumnWidths()
+    local focused = hl.get_active_window()
+    if not focused or focused.floating then return end
+    local ws = focused.workspace
+    if not ws or ws.tiled_layout ~= "scrolling" then return end
+
+    local windows = hl.get_windows({ workspace = ws, mapped = true, floating = false })
+    local isPair = #windows == 2
+    local key = ws.addressable_name
+    if (paired[key] or false) == isPair then return end
+    paired[key] = isPair or nil
+    if #windows < 2 then return end
+
+    -- Fitting resets the scroll offset, which resizing alone leaves in place.
+    hl.dispatch(hl.dsp.layout("fit all"))
+    if not isPair then
+        hl.dispatch(hl.dsp.layout("colresize all " .. scrollingWidth))
+        hl.dispatch(hl.dsp.layout("fit_into_view"))
+    end
+end
+
+hl.on("config.reloaded", updateColumnWidths)
+
+-- Wait until Hyprland has finished adding or removing the window.
+local pending
+local function scheduleColumnWidths()
+    if pending then return end
+    pending = hl.timer(function()
+        pending = nil
+        updateColumnWidths()
+    end, { timeout = 10, type = "oneshot" })
+end
+
+for _, event in ipairs({
+    "window.active", "window.open", "window.close", "window.move_to_workspace", "window.update_state",
+}) do
+    hl.on(event, scheduleColumnWidths)
+end
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("~/.config/hypr/scripts/monitors.sh")
