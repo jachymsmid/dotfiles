@@ -34,7 +34,7 @@ vim.opt.hlsearch = true
 
 -- visual settings
 vim.opt.signcolumn = "yes"
-vim.opt.colorcolumn = "80"
+vim.opt.colorcolumn = "100"
 vim.opt.termguicolors = true
 vim.opt.showmatch = true
 vim.opt.completeopt = "menuone,noinsert,noselect"
